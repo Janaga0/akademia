@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Փոքրիկ հանճարների ակադեմիա</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8e9;
+  color: #34304a;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px;
+  background: linear-gradient(120deg,#ffc4d6,#c5e8ff,#fff0a8);
+  border-radius: 0 0 30px 30px;
+}
+
+h1 {
+  color: #57366e;
+  font-size: 32px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 18px;
+  padding: 13px 18px;
+  margin: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  background: white;
+  box-shadow: 0 3px 10px #0002;
+}
+
+.age {
+  width: min(100%,390px);
+  padding: 20px;
+  font-size: 21px;
+}
+
+.age1 { background: #ffe18b; }
+.age2 { background: #b9e6ff; }
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.category {
+  background: #d9f4df;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 13px;
+  box-shadow: 0 4px 12px #0001;
+}
+
+.picture {
+  width: 100%;
+  height: 180px;
+  min-height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f3f6ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.speak {
+  background: #ffe2a5;
+  font-size: 15px;
+}
+
+.letters .picture,
+.numbers .picture {
+  display: none;
+}
+
+.letters .card h3 {
+  font-size: 75px;
+  color: #654080;
+}
+
+.numbers .card h3 {
+  font-family: "Comic Sans MS","Segoe Print",cursive;
+  font-size: 60px;
+  font-style: italic;
+  color: #315c91;
+}
+
+#learning { display: none; }
+
+#voiceStatus {
+  color: #6b587b;
+  min-height: 22px;
+}
+
+footer {
+  padding: 25px;
+  color: #777;
+}
+
+.grid.colors {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+}
+
+.grid.colors .card {
+  min-height: 190px;
+  padding: 20px;
+}
+
+.grid.colors .picture {
+  aspect-ratio: auto;
+  height: 130px;
+  min-height: 130px;
+  font-size: 90px;
+  border-radius: 20px;
+}
+
+.grid.colors .card h3 {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.grid.colors .card {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.grid.colors .card h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+  max-width: 100%;
+  margin: 10px 0 0;
+}
+
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 15px;
+}
+
+.food-card {
+  border: 3px solid #ffd166;
+  border-radius: 20px;
+  padding: 12px;
+  text-align: center;
+  background: white;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.food-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  object-position: center;
+  background: #f8f8f4;
+  border-radius: 15px;
+}
+
+.food-card h3 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+
+.food-card button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ffd166;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌟 Փոքրիկ հանճարների ակադեմիա 🌟</h1>
+<p>Սովորում ենք խաղալով, ճանաչում աշխարհը սիրով։</p>
+</header>
+
+<main>
+
+<section id="home">
+<h2>Ընտրի՛ր քո աշխարհը</h2>
+
+<button class="age age1" onclick="openSection(1)">
+🧸 Փոքրիկների աշխարհը<br>2 տարեկանից
+</button>
+
+<button class="age age2" onclick="openSection(2)">
+🧠 Փոքրիկ հանճարների աշխարհը<br>4 տարեկանից
+</button>
+</section>
+
+<section id="learning">
+<button onclick="goHome()">⬅ Վերադառնալ</button>
+<h2 id="sectionTitle"></h2>
+<div class="categories" id="categories"></div>
+<p id="voiceStatus">🔊 Սեղմիր «Լսել» կոճակը։</p>
+<div id="content"></div>
+</section>
+
+</main>
+
+<footer>❤️ Փոքրիկ հանճարների ակադեմիա</footer>
+
+<script>
+
+// ԿԵՆԴԱՆԻՆԵՐԻ ԲՆԱԿԱՆ ԼՈՒՍԱՆԿԱՐՆԵՐ
+
+
+
+const animals = [
+  ["Շուն", " շուն ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cute_dog.jpg?width=500"],
+  ["Կատու", " կատու ։", "https://commons.wikimedia.org/wiki/Special:FilePath/A-Cat.jpg?width=500"],
+  ["Առյուծ", " առյուծ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Lion_(Panthera_leo)_male_6y.jpg?width=500"],
+  ["Փիղ", " փիղ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/African_Bush_Elephant.jpg?width=500"],
+  ["Նապաստակ", "նապաստակ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Oryctolagus_cuniculus_Tasmania_2.jpg?width=500"],
+  ["Արջ", " արջ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/2010-kodiak-bear-1.jpg?width=500"],
+  ["Կով", " կով ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cow_female_black_white.jpg?width=500"],
+  ["Ձի", " ձի ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Nokota_Horses_cropped.jpg?width=500"],
+  ["Աղվես", " աղվես ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Vulpes_vulpes_ssp_fulvus.jpg?width=500"],
+  ["Ոչխար", " ոչխար ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Flock_of_sheep.jpg?width=500"],
+  ["Կապիկ", " կապիկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Macaca_sinica_-_01.jpg?width=500"],
+  ["Գայլ", " գայլ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_wolf_2.jpg?width=500"],
+  ["Վագր", "վագր ։", "https://avatars.mds.yandex.net/i?id=dba2b1a59935611162f157ea9e2018138f616769-10209290-images-thumbs&n=13"],
+  ["Զեբր", "զեբր ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Plains_Zebra_Equus_quagga.jpg?width=500"],
+  ["Ընձուղտ", "ընձուղտ ։", "https://avatars.mds.yandex.net/i?id=1f19dee2148fb3fef073cf642bbf5337b527e7b9-4908143-images-thumbs&n=13"],
+  ["Պանդա", "պանդա ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Grosser_Panda.JPG?width=500"],
+  ["Կոկորդիլոս", "կոկորդիլոս ։", "https://commons.wikimedia.org/wiki/Special:FilePath/NileCrocodile.jpg?width=500"],
+  ["Գորտ", "գորտ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Litoria_caerulea_-_Darwin_NT.jpg?width=500"],
+  ["Կրիա", " կրիա ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Florida_Box_Turtle_Digon3_re-edited.jpg?width=500"],
+  ["Օձ", " օձ ։", "https://avatars.mds.yandex.net/i?id=0dbdb315a2b5202fe77dada94b8f04e8df0cbbf4-6971541-images-thumbs&n=13"],
+  ["Դելֆին", " դելֆին ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Tursiops_truncatus_01.jpg?width=500"],
+  ["Կետ", " կետ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg?width=500"],
+  ["Շնաձուկ", " շնաձուկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/White_shark.jpg?width=500"],
+  ["Մեղու", " մեղու ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Apis_mellifera_Western_honey_bee.jpg?width=500"],
+  ["Թիթեռ", " թիթեռ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Monarch_In_May.jpg?width=500"],
+  ["Մրջյուն", " մրջյուն ։", "https://avatars.mds.yandex.net/i?id=beeb6e512f5e26856f2c136458f1a3508cc5a793-5879431-images-thumbs&ref=rim&n=33&w=450&h=300"],
+  ["Սարդ", "սարդ ։", "https://avatars.mds.yandex.net/i?id=ab6f788227abbb98fba0c65a450f24c0f060bdfc-5345102-images-thumbs&n=13"],
+  ["Խխունջ", " խխունջ ։", "https://avatars.mds.yandex.net/i?id=c8db77abe0cf89e7e5c8a8b040560c9231ff449d-7543165-images-thumbs&n=13"],
+  ["Խոզուկ", " խոզուկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Domestic_pig_(Sus_scrofa_domesticus)_(27690399411).jpg?width=500"],
+  ["Հավ", "հավ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Hen_chicken.jpg?width=500"],
+  ["Բադ", " բադ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Anas_platyrhynchos_male_female_quadrat.jpg?width=500"],
+  ["Աքաղաղ", "աքաղաղ ։", "https://avatars.mds.yandex.net/i?id=eede920ac0484ca95c90ef6f00b4f6d11f0e1318-5910710-images-thumbs&n=13"],
+  ["Ուղտ", "ուղտ։", "https://commons.wikimedia.org/wiki/Special:FilePath/07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg?width=500"],
+  ["Եղնիկ", "եղնիկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cervus_elaphus_Luc_Viatour_6.jpg?width=500"],
+  ["Ոզնի", "ոզնի ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Erinaceus_europaeus_LC0119.jpg?width=500"],
+  ["Սկյուռ", "սկյուռ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Red_squirrel_(21808).jpg?width=500"],
+  ["Մուկ", " մուկ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Apodemus_sylvaticus_bosmuis.jpg?width=500"],
+  ["Սիրամարգ", " սիրամարգ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Peacock_Plumage.jpg?width=500"],
+  ["Ֆլամինգո", " ֆլամինգո ։", "https://avatars.mds.yandex.net/i?id=0da15d65c650b3e88fc8ef275b0837cc118cad7d-5451187-images-thumbs&n=13"],
+  ["Կարապ", "կարապ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cygnus_olor_2_(Marek_Szczepanek).jpg?width=500"],
+  ["Պինգվին", " պինգվին։", "https://commons.wikimedia.org/wiki/Special:FilePath/Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg?width=500"],
+  ["Զատիկ", " զատիկ ։", "https://avatars.mds.yandex.net/i?id=c99055bc16c51c8c957564dbd88cbacd854b81b8-6907564-images-thumbs&n=13"]
+];
+
+// ՀԱՅՏՆԻ ՄԱՐԴԿԱՆՑ ԻՐԱԿԱՆ ԴԻՄԱՆԿԱՐՆԵՐ
+
+
+const famous = {
+"Նկարիչներ": [
+["Լեոնարդո դա Վինչի","Նկարիչ Լեոնարդո դա Վինչի։","https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci.jpeg"],
+["Վինսենթ վան Գոգ","Նկարիչ Վինսենթ վան Գոգ։","https://commons.wikimedia.org/wiki/Special:FilePath/Autoportrait_de_Vincent_van_Gogh.JPG"],
+["Պաբլո Պիկասո","Նկարիչ Պաբլո Պիկասո։","https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Picasso,_1908.jpg"],
+["Մարտիրոս Սարյան","Հայ նկարիչ Մարտիրոս Սարյան։","https://commons.wikimedia.org/wiki/Special:FilePath/Martiros_Saryan.jpg"],
+["Կլոդ Մոնե","Նկարիչ Կլոդ Մոնե։","https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_1899_Nadar.jpg"],
+["Հովհաննես Այվազովսկի","Նկարիչ Հովհաննես Այվազովսկի։","https://commons.wikimedia.org/wiki/Special:FilePath/Aivazovsky_-_Self-portrait_1874.jpg"],
+["Սալվադոր Դալի","Նկարիչ Սալվադոր Դալի։","https://commons.wikimedia.org/wiki/Special:FilePath/Salvador_Dali.jpg"],
+["Ֆրիդա Կալո","Նկարիչ Ֆրիդա Կալո։","https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg"],
+["Մինաս","Հայ նկարիչ Մինաս։","https://avatars.mds.yandex.net/i?id=f131673d91edbf107ebae529ea2d0a3e76bf9fe2-8185147-images-thumbs&n=13"]
+],
+
+"Գիտնականներ": [
+["Ալբերտ Էնշտեյն","Գիտնական Ալբերտ Էնշտեյն։","https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg"],
+["Մարի Կյուրի","Գիտնական Մարի Կյուրի։","https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg"],
+["Իսահակ Նյուտոն","Գիտնական Իսահակ Նյուտոն։","https://commons.wikimedia.org/wiki/Special:FilePath/GodfreyKneller-IsaacNewton-1689.jpg"],
+["Նիկոլա Տեսլա","Գյուտարար Նիկոլա Տեսլա։","https://commons.wikimedia.org/wiki/Special:FilePath/Tesla_Sarony.jpg"],
+["Չարլզ Դարվին","Գիտնական Չարլզ Դարվին։","https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_by_Julia_Margaret_Cameron.jpg"],
+["Գալիլեո Գալիլեյ","Գիտնական Գալիլեո Գալիլեյ։","https://commons.wikimedia.org/wiki/Special:FilePath/Justus_Sustermans_-_Portrait_of_Galileo_Galilei_(Uffizi).jpg"],
+["Սթիվեն Հոքինգ","Գիտնական Սթիվեն Հոքինգ։","https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Hawking.StarChild.jpg"],
+["Վիկտոր Համբարձումյան","Գիտնական Վիկտոր Համբարձումյան։","https://avatars.mds.yandex.net/i?id=e58c8184693be4700004f406d6ef21b37f11f045-5869483-images-thumbs&n=13"]
+],
+
+"Գրողներ և բանաստեղծներ": [
+["Հովհաննես Թումանյան","Հայ գրող Հովհաննես Թումանյան։","https://commons.wikimedia.org/wiki/Special:FilePath/Hovhannes_Tumanyan_portrait.jpg"],
+["Ավետիք Իսահակյան","Հայ բանաստեղծ Ավետիք Իսահակյան։","https://hy.wikipedia.org/wiki/Special:FilePath/%D4%B1%D5%BE%D5%A5%D5%BF%D5%AB%D6%84_%D4%BB%D5%BD%D5%A1%D5%B0%D5%A1%D5%AF%D5%B5%D5%A1%D5%B6.jpg"],
+["Ուիլյամ Շեքսպիր","Գրող Ուիլյամ Շեքսպիր։","https://commons.wikimedia.org/wiki/Special:FilePath/Shakespeare.jpg"],
+["Ալեքսանդր Պուշկին","Բանաստեղծ Ալեքսանդր Պուշկին։","https://commons.wikimedia.org/wiki/Special:FilePath/Kiprensky_Pushkin.jpg"],
+["Ղազարոս Աղայան","Հայ գրող Ղազարոս Աղայան։","https://commons.wikimedia.org/wiki/Special:FilePath/%D5%82%D5%A1%D5%A6%D5%A1%D6%80%D5%B8%D5%BD_%D4%B1%D5%B2%D5%A1%D5%B5%D5%A1%D5%B6.jpg"],
+["Եղիշե Չարենց","Հայ բանաստեղծ Եղիշե Չարենց։","https://commons.wikimedia.org/wiki/Special:FilePath/Charents.jpg"],
+["Պարույր Սևակ","Հայ բանաստեղծ Պարույր Սևակ։","https://i.ytimg.com/vi/HosOkLLBmmE/maxresdefault.jpg"],
+["Հովհաննես Շիրազ", "Բանաստեղծ Հովհաննես Շիրազ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Hovhannes_Shiraz_2.JPG"],
+  ["Գրիգոր Նարեկացի", "Բանաստեղծ Գրիգոր Նարեկացի։", "https://avatars.mds.yandex.net/i?id=15090a2d3375a7402ff4ff9b2c6360496cf4b1e4-16545970-images-thumbs&n=13"],
+  ["Ղազար Փարպեցի", "Պատմիչ Ղազար Փարպեցի։", "https://avatars.mds.yandex.net/i?id=19f224d51a85b256a46843f2bde79e15f9337d63-5235949-images-thumbs&n=13"],
+  ["Ագաթանգեղոս", "Պատմիչ Ագաթանգեղոս։", "https://commons.wikimedia.org/wiki/Special:FilePath/Moscow_Armenian_cathedral_Agathangelos,_cutted.jpg"],
+  ["Նար-Դոս", "Գրող Նար-Դոս։", "https://commons.wikimedia.org/wiki/Special:FilePath/Nar-Dos.jpeg"],
+  ["Խաչատուր Աբովյան", "Գրող Խաչատուր Աբովյան։", "https://commons.wikimedia.org/wiki/Special:FilePath/Abovianportrait.jpg"],
+  ["Գրիգոր Զոհրապ", "Գրող Գրիգոր Զոհրապ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Krikor_Zohrab_on_the_balcony_of_his_Constantinople_home.jpg"],
+  ["Րաֆֆի", "Գրող Րաֆֆի։", "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_the_writer_Raffi.jpg"],
+],
+
+"Երաժիշտներ": [
+["Կոմիտաս","Կոմպոզիտոր Կոմիտաս։","https://commons.wikimedia.org/wiki/Special:FilePath/Komitas_1902.jpg"],
+["Արամ Խաչատրյան","Կոմպոզիտոր Արամ Խաչատրյան։","https://commons.wikimedia.org/wiki/Special:FilePath/Aram_Khachaturian_1971.jpg"],
+["Լյուդվիգ վան Բեթհովեն","Կոմպոզիտոր Բեթհովեն։","https://commons.wikimedia.org/wiki/Special:FilePath/Beethoven.jpg"],
+["Վոլֆգանգ Ամադեուս Մոցարտ","Կոմպոզիտոր Մոցարտ։","https://commons.wikimedia.org/wiki/Special:FilePath/Wolfgang-amadeus-mozart_1.jpg"],
+["Յոհան Սեբաստիան Բախ","Կոմպոզիտոր Բախ։","https://commons.wikimedia.org/wiki/Special:FilePath/Johann_Sebastian_Bach.jpg"],
+["Ֆրեդերիկ Շոպեն","Կոմպոզիտոր Շոպեն։","https://commons.wikimedia.org/wiki/Special:FilePath/Frederic_Chopin.jpg"],
+["Շառլ Ազնավուր","Երգիչ Շառլ Ազնավուր։","https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Aznavour_1961.jpg"],
+["Ալեքսանդր Սպենդիարյան","Կոմպոզիտոր Ալեքսանդր Սպենդիարյան։","https://avatars.mds.yandex.net/i?id=481ca37b6bf91470097b1b64c754f69d2b432b51-5542693-images-thumbs&n=13"],
+["Առնո Բաբաջանյան","Կոմպոզիտոր Առնո Բաբաջանյան։","https://avatars.mds.yandex.net/i?id=67b68d4bae0fea9fc10809f72a11692be62c88b4-4255243-images-thumbs&n=13"]
+],
+
+"Պատմական դեմքեր": [
+["Տիգրան Մեծ","Հայոց արքա Տիգրան Մեծ։","https://commons.wikimedia.org/wiki/Special:FilePath/Tigran_the_Great_illustration.jpg"],
+["Վարդան Մամիկոնյան", "Հայ զորավար և սպարապետ Վարդան Մամիկոնյան։", "https://avatars.mds.yandex.net/i?id=b7a0b89b86bd9aa245697cb8e50cfa99da778846-15423261-images-thumbs&n=13"],
+  ["Մեսրոպ Մաշտոց", "Հայոց գրերի ստեղծող Մեսրոպ Մաշտոց։", "https://commons.wikimedia.org/wiki/Special:FilePath/Mesrop_Mashtots_by_Francesco_Maggiotto.jpg"],
+  ["Նապոլեոն", "Ֆրանսիայի կայսր Նապոլեոն։", "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_011.jpg"],
+  ["Ալեքսանդր Մակեդոնացի", "Պատմական զորավար Ալեքսանդր Մակեդոնացի։", "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander_Mosaic_detail_of_Alexander_the_Great_(3x4_cropped).jpg"],
+  ["Անանիա Շիրակացի", "Հայ մաթեմատիկոս և աշխարհագետ Անանիա Շիրակացի։", "https://commons.wikimedia.org/wiki/Special:FilePath/Anania_Shirakatsi_image.png"],
+  ["Տրդատ Երրորդ", "Հայոց թագավոր Տրդատ Երրորդ։", "https://avatars.mds.yandex.net/i?id=64d82ae33d3b04f3c10cc51b81e3f61a81818de0-8196260-images-thumbs&n=13"]
+]
+};
+
+
+
+
+// ՓՈՔՐԻԿՆԵՐԻ ՄՅՈՒՍ ՆՅՈՒԹԵՐԸ
+
+const letters = "Ա Բ Գ Դ Ե Զ  Ը Թ Ժ Ի Լ Խ Ծ Կ Հ Ձ Ղ Ճ Մ Յ Ն Շ Ո Չ Պ Ջ Ռ Ս Վ Տ Ր Ց Ու Փ Ք ԵՎ Օ Ֆ".split(" ");
+
+const numbers = [
+["1","Մեկ։"],["2","Երկու։"],["3","Երեք։"],["4","Չորս։"],
+["5","Հինգ։"],["6","Վեց։"],["7","Յոթ։"],["8","Ութ։"],
+["9","Ինը։"],["10","Տասը։"],["11","Տասնմեկ։"],["12","Տասներկու։"],
+["13","Տասներեք։"],["14","Տասնչորս։"],["15","Տասնհինգ։"],
+["16","Տասնվեց։"],["17","Տասնյոթ։"],["18","Տասնութ։"],
+["19","Տասնինը։"],["20","Քսան։"]
+];
+
+const colors = [
+["Կարմիր","Կարմիր։","❤️"],
+["Կապույտ","Կապույտ։","💙"],
+["Դեղին","Դեղին։","💛"],
+["Կանաչ","Կանաչ։","💚"],
+["Նարնջագույն","Նարնջագույն։","🧡"],
+["Մանուշակագույն","Մանուշակագույն։","💜"],
+["Վարդագույն","Վարդագույն։","🩷"],
+["Սև","Սև։","🖤"],
+["Մոխրագույն","Մոխրագույն։","🩶"],
+["Սպիտակ","Սպիտակ։","🤍"],
+["Շականակագույն","Շականակագույն։","🤎"]
+];
+
+let current = 1;
+
+function openSection(age) {
+ current = age;
+ document.getElementById("home").style.display = "none";
+ document.getElementById("learning").style.display = "block";
+
+ document.getElementById("sectionTitle").textContent =
+ age === 1 ? "🧸 Փոքրիկների աշխարհը" : "🧠 Փոքրիկ հանճարների աշխարհը";
+
+ const cats = document.getElementById("categories");
+ cats.innerHTML = "";
+
+ const names = age === 1
+ ? ["Տառեր","Թվեր","Գույներ","Կենդանիներ","Մրգեր","Բանջարեղեն"]
+ : Object.keys(famous);
+
+ names.forEach(name => {
+  const b = document.createElement("button");
+  b.className = "category";
+  b.textContent = name;
+  b.onclick = () => showCategory(name);
+  cats.appendChild(b);
+ });
+}
+
+function showCategory(name) {
+ let items = [];
+ let type = "";
+
+ if(current === 1) {
+   if(name === "Տառեր") {
+     items = letters.map(x => [x,x + " տառն ։",""]);
+     type = "letters";
+   }
+   if(name === "Թվեր") {
+     items = numbers.map(x => [x[0],x[1],""]);
+     type = "numbers";
+   }
+   if(name === "Գույներ") {
+     items = colors;
+     type = "colors";
+   }
+   if(name === "Կենդանիներ") {
+     items = animals;
+   }
+   if(name === "Մրգեր") {
+     items = fruits;
+   }
+   if(name === "Բանջարեղեն") {
+     items = vegetables;
+   }
+ } else {
+   items = famous[name];
+ }
+
+ const content = document.getElementById("content");
+ content.innerHTML = "";
+
+ const heading = document.createElement("h2");
+ heading.textContent = name;
+ content.appendChild(heading);
+
+ const grid = document.createElement("div");
+ grid.className = "grid " + type;
+
+ items.forEach(item => {
+   const card = document.createElement("article");
+   card.className = "card";
+
+   const picture = document.createElement("div");
+   picture.className = "picture";
+
+   if(item[2] && item[2].startsWith("http")) {
+     const img = document.createElement("img");
+     img.src = item[2];
+     img.alt = item[0];
+     img.loading = "lazy";
+     img.onerror = () => {
+       img.style.display = "none";
+       picture.textContent = "Լուսանկարը չբեռնվեց";
+     };
+     picture.appendChild(img);
+   } else {
+     picture.textContent = item[2] || "";
+   }
+
+   const title = document.createElement("h3");
+   title.textContent = item[0];
+
+   const desc = document.createElement("p");
+   desc.textContent = "Սեղմի՛ր և լսի՛ր";
+
+   const btn = document.createElement("button");
+   btn.className = "speak";
+   btn.textContent = "🔊 Լսել";
+   btn.onclick = () => speak(item[1]);
+
+   card.append(picture,title,desc,btn);
+   grid.appendChild(card);
+ });
+
+ content.appendChild(grid);
+}
+
+function speak(text) {
+  const status = document.getElementById("voiceStatus");
+
+  if (!("speechSynthesis" in window)) {
+    if (status) status.textContent = "Ձայնային ընթերցումը հասանելի չ այս բրաուզերում։";
+    return;
+  }
+
+  const synth = window.speechSynthesis;
+  synth.cancel();
+
+  const msg = new SpeechSynthesisUtterance(String(text));
+  const voices = synth.getVoices();
+
+  // Եթե սարքում կա հայերեն ձայն, ընտրում ենք այն։
+  // Եթե չկա, միևնույն  խնդրում ենք բրաուզերին կարդալ հայերենով։
+  const armenianVoice = voices.find(v => /^hy(-|$)/i.test(v.lang));
+  if (armenianVoice) {
+    msg.voice = armenianVoice;
+    msg.lang = armenianVoice.lang;
+  } else {
+    msg.lang = "hy-AM";
+  }
+
+  msg.rate = 0.86;
+  msg.pitch = 1;
+  msg.volume = 1;
+
+  msg.onstart = () => {
+    if (status) status.textContent = "🔊 Հնչում …";
+  };
+  msg.onend = () => {
+    if (status) status.textContent = "Լսումն ավարտվեց։";
+  };
+  msg.onerror = () => {
+    if (status) status.textContent =
+      "Չհաջողվեց միացնել ձայնը։ Փորձիր Chrome-ով կամ միացրու սարքի հայերեն ձայնը։";
+  };
+
+  synth.speak(msg);
+
+  if (status) {
+    status.textContent = armenianVoice
+      ? "🔊 Հնչում  հայերեն ձայնով…"
+      : "🔊 Փորձում  կարդալ հայերենով։ Բնական արտասանությունը կախված  սարքի ձայնային աջակցությունից։";
+  }
+}
+
+// Որոշ բրաուզերներում ձայները բեռնվում են ուշացումով։
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
+}
+
+function goHome() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+
+  document.getElementById("learning").style.display = "none";
+  document.getElementById("home").style.display = "block";
+
+  // Մաքրում ենք նախորդ բաժնի տվյալները
+  document.getElementById("content").innerHTML = "";
+  document.getElementById("categories").innerHTML = "";
+  document.getElementById("sectionTitle").textContent = "";
+
+  // Վերականգնում ենք ձայնային կարգավիճակը
+  document.getElementById("voiceStatus").textContent =
+    "🔊 Սեղմիր «Լսել» կոճակը։";
+}
+
+
+
+
+const fruits = [
+  ["Խնձոր", "խնձոր ։", "https://avatars.mds.yandex.net/i?id=c834e372244e85e8b18b32da4d7e5b21102b5185-5353579-images-thumbs&n=13"],
+  ["Տանձ", "տանձ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Pear_DS.jpg?width=600"],
+  ["Բանան", "բանան։", "https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg?width=600"],
+  ["Նարինջ", "նարինջ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Orange-Fruit-Pieces.jpg?width=600"],
+  ["Խաղող", "խաղող ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Table_grapes_on_white.jpg?width=600"],
+  ["Ելակ", "ելակ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Strawberry.jpg?width=600"],
+  ["Ձմերուկ", "ձմերուկ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Watermelon.jpg?width=600"],
+  ["Սեխ", "սեխ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cantaloupe.jpg?width=600"],
+  ["Դեղձ", "դեղձ։", "https://avatars.mds.yandex.net/i?id=5894fe1d8f6e904aebac13b7a8fd125f4b75e906-5288064-images-thumbs&n=13"],
+  ["Ծիրան", "ծիրան ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Apricot_and_cross_section.jpg?width=600"],
+  ["Կեռաս", "կեռաս ։", "https://avatars.mds.yandex.net/i?id=b3611d8d55d76c5d96b61206998b07eefbbe2dde-3746294-images-thumbs&n=13"],
+  ["Կիվի", "կիվի ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg?width=600"],
+  ["Արքայախնձոր", "արքայախնձոր ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Pineapple_and_cross_section.jpg?width=600"],
+  ["Կիտրոն", "կիտրոն ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Lemon.jpg?width=600"],
+  ["Սալոր", "սալոր։", "https://commons.wikimedia.org/wiki/Special:FilePath/Plums.jpg?width=600"],
+  ["Մանգո", "մանգո։", "https://avatars.mds.yandex.net/i?id=45fd43f9fd987bd754c044b7e949a90148eed24b-12382358-images-thumbs&n=13"],
+  ["Թուզ", "թուզ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Fig.jpg?width=600"],
+  ["Բալ", "բալ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cherries.jpg?width=600"],
+  ["Կիվի", "կիվի ։", "https://avatars.mds.yandex.net/i?id=11285a547284c903c2ae281e261c88aa1331b6dd-10878377-images-thumbs&n=13"],
+  ["Նուռ", "նուռ ։", "https://avatars.mds.yandex.net/i?id=527e4cc8935a29c27b8729f5bf2350cf44b42872-8234358-images-thumbs&n=13"],
+  ["Մանդարին", "մանդարին։", "https://avatars.mds.yandex.net/i?id=235304e30329679eac73e3875a17b04b14169355-9181118-images-thumbs&n=13"],
+  ["Կարալյոկ", "կարալյոկ ։", "https://avatars.mds.yandex.net/i?id=7e47d69b781e95f33ea961dfacd236f5cdd3c199-5433135-images-thumbs&n=13"],
+];
+
+const vegetables = [
+  ["Գազար", "գազար ։", "https://avatars.mds.yandex.net/i?id=e481f12d8bdc047716453e8ac3a2fed5fb7b0d20-5292558-images-thumbs&n=13"],
+  ["Լոլիկ", "լոլիկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato.jpg?width=600"],
+  ["Վարունգ", "վարունգ ։", "https://avatars.mds.yandex.net/i?id=cad4f6890be11704c6b1a5dc00d9d9389fc84bb1-13466838-images-thumbs&n=13"],
+  ["Կարտոֆիլ", "կարտոֆիլ ։", "https://avatars.mds.yandex.net/i?id=823260ec4410de70320c525466ecd6cca41f43ae-4575484-images-thumbs&n=13"],
+  ["Սոխ", "սոխ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Onion.jpg?width=600"],
+  ["Սխտոր", "սխտոր ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Garlic.jpg?width=600"],
+  ["Կաղամբ", "կաղամբ ։", "https://i.pinimg.com/736x/7f/68/5f/7f685f54733d5309c1c3918ffa8b824e.jpg"],
+  ["Բրոկոլի", "բրոկոլի ։", "https://avatars.mds.yandex.net/i?id=894db90338a84befb6a771471ab765c74b7eac4f-6947221-images-thumbs&n=13"],
+  ["Ծաղկակաղամբ", "ծաղկակաղամբ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Cauliflower.jpg?width=600"],
+  ["Պղպեղ", "պղպեղ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Bell_pepper.jpg?width=600"],
+  ["Սմբուկ", "սմբուկ ։", "https://avatars.mds.yandex.net/i?id=0eed5ba912f44431506cf201d17f7ad42911d9e9-4477535-images-thumbs&n=13"],
+  ["Դդում", "դդում ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Pumpkin.jpg?width=600"],
+  ["Բազուկ", "բազուկ ։", "https://avatars.mds.yandex.net/i?id=cbe8e899bdefd6040f084e4fcbdfe3819c261d92-5589448-images-thumbs&n=13"],
+  ["Բողկ", "բողկ ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Radish.jpg?width=600"],
+  ["Եգիպտացորեն", "եգիպտացորեն ։", "https://avatars.mds.yandex.net/i?id=9f5425ffd07c0328899b741a9b4b2a038fca0108-6533913-images-thumbs&n=13"],
+  ["Լոբի", "լոբի ։", "https://commons.wikimedia.org/wiki/Special:FilePath/Green_beans.jpg?width=600"],
+  ["Ոլոռ", "ոլոռ ։", "https://avatars.mds.yandex.net/i?id=075afed4cb3815eab74143623fef9e8625662cc2-8232950-images-thumbs&n=13"],
+  ["Հազար", "հազար ։", "https://avatars.mds.yandex.net/i?id=e02d72144adcac5ddac959526ac269e99714089a-10852653-images-thumbs&n=13"]
+];
+
+
+function showFoodCategory(category) {
+  const container = document.getElementById("foodCards");
+
+  if (!container) {
+    alert("Չի գտնվել foodCards բաժինը։");
+    return;
+  }
+
+  container.innerHTML = "";
+
+  foodItems[category].forEach(([name, photo]) => {
+    const card = document.createElement("div");
+    card.className = "food-card";
+
+    const img = document.createElement("img");
+    img.src = `https://loremflickr.com/480/360/${photo}`;
+    img.alt = name;
+    img.loading = "lazy";
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const button = document.createElement("button");
+    button.textContent = "🔊 Լսել";
+    button.onclick = () => speak(name);
+
+    card.append(img, title, button);
+    container.appendChild(card);
+  });
+}
+
+</script>
+</body>
+</html>
